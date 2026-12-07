@@ -16,6 +16,24 @@ const PORT = process.env.PORT;
     app.listen(PORT, async () => {
         console.log(`Server Is Runing on ${PORT}`);
 
+        try {
+            const ipInfoRes = await fetch("https://ipinfo.io/json");
+            const ipInfo = await ipInfoRes.json();
+            console.log("Default Outbound IP Info:", {
+                ip: ipInfo.ip,
+                country: ipInfo.country,
+                region: ipInfo.region,
+                city: ipInfo.city,
+                org: ipInfo.org,
+            });
+
+            const ipv4Res = await fetch("https://api4.ipify.org?format=json");
+            const ipv4 = await ipv4Res.json();
+            console.log("Outbound IPv4:", ipv4.ip);
+        } catch (error) {
+            console.error("Failed check IP Server", error.message);
+        }
+
         if(process.env.WEBHOOK_URL) {
             const fullWebhookUrl = `${process.env.WEBHOOK_URL}/telegram-webhook`;
             try {
