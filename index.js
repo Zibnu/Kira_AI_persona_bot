@@ -1,6 +1,7 @@
 const express = require("express");
 const bot = require("./src/bot/bot.js");
 const webhook = require("./src/routes/webhookRoute.js");
+const genAi = require("./src/config/gemini.js")
 require("dotenv").config();
 const app = express();
 
@@ -30,6 +31,13 @@ const PORT = process.env.PORT;
             const ipv4Res = await fetch("https://api4.ipify.org?format=json");
             const ipv4 = await ipv4Res.json();
             console.log("Outbound IPv4:", ipv4.ip);
+
+            const testResponse = await genAi.models.generateContent({
+                model: "gemini-3.5-flash-lite",
+                contents: "Apakah Presiden indonesia saat ini terlalu dongo untuk menjadi presiden?",
+            })
+
+            console.log(`Response: ${testResponse.text}`)
         } catch (error) {
             console.error("Failed check IP Server", error.message);
         }
