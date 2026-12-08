@@ -27,4 +27,4 @@ const testMessage = async (req, res) => {
     }
 }
 
-export default testMessage;
+module.exports = {testMessage}
