@@ -1,8 +1,8 @@
 const express = require("express");
-const testMessage = require("../services/testMessage");
+const testMessageServices = require("../services/testMessage");
 
 const router = express.Router();
 
-router.get("/test-gemini", testMessage);
+router.get("/test-gemini", testMessageServices.testMessage);
 
 module.exports = router;
